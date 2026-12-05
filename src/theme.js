@@ -20,7 +20,7 @@ let theme = createTheme({
   components: {
     MuiInputBase: {
       styleOverrides: {
-        input: { fontFamily: '"Noto Serif Display", serif' },
+                input: { fontFamily: '"Baskervville", serif',fontWeight: 500,fontVariantNumeric: 'lining-nums' },
       },
     },
   },
