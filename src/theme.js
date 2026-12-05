@@ -1,10 +1,10 @@
 import { createTheme, responsiveFontSizes } from '@mui/material/styles';
 
 let theme = createTheme({
-  palette: {
+    palette: {
     primary: { main: '#111111', contrastText: '#FFFFFF' },
-    secondary: { main: '#EBE5DB', contrastText: '#111111' },
-    background: { default: '#FFF9F2', paper: '#FFFFFF' },
+    secondary: { main: '#ECE6DB', contrastText: '#111111' },
+    background: { default: '#FFFBF4', paper: '#ECE6DB' },
     text: { primary: '#111111', secondary: '#555555' },
   },
     typography: {
