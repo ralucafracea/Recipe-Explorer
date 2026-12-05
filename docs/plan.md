@@ -48,7 +48,18 @@ While a request is running the user sees a spinner, if nothing is found the scre
 
 ## 7. Interface plan
 
-Will be added after the wireframes are made in Figma.
+The wireframes were made in Canva and can be found in `docs/wireframes/`.
+
+- [Home](wireframes/Home_1.png)
+- [Home (continued)](wireframes/Home_2.png)
+- [Browse](wireframes/Browse.png)
+- [Recipe](wireframes/Recipe.png)
+- [Favourites](wireframes/Favourites_1.png)
+- [Favourites (empty)](wireframes/Favourites_2.png)
+
+The style is simple and elegant, with a cream background, black text and black buttons, so the food pictures bring the colour. The headings use "DM Serif Display", the text uses "Noto Serif Display" and the logo uses "Great Vibes".
+On the recipe page, a full heart means the recipe is saved and an empty heart means it isn't. In the app, the pictures on the cards will have a straight bottom edge.
+On mobile the layout stays the same, but the cards are shown one per row and on the recipe page the picture, ingredients and instructions are placed one under another.
 
 ## 8. Accessibility plan
 
