@@ -7,13 +7,22 @@ let theme = createTheme({
     background: { default: '#FFF9F2', paper: '#FFFFFF' },
     text: { primary: '#111111', secondary: '#555555' },
   },
-  typography: {
+    typography: {
     fontFamily: '"Inter", sans-serif',
-    h1: { fontFamily: '"DM Serif Display", serif' },
-    h2: { fontFamily: '"DM Serif Display", serif' },
-    h3: { fontFamily: '"DM Serif Display", serif' },
-    h6: { fontFamily: '"Noto Serif Display", serif', fontWeight: 700 },
+    h1: { fontFamily: '"DM Serif Display", serif', fontWeight: 400 },
+    h2: { fontFamily: '"DM Serif Display", serif', fontWeight: 400 },
+    h3: { fontFamily: '"DM Serif Display", serif', fontWeight: 400 },
+    h4: { fontFamily: '"DM Serif Display", serif', fontWeight: 400 },
+    h5: { fontFamily: '"DM Serif Display", serif', fontWeight: 400 },
+    h6: { fontFamily: '"DM Serif Display", serif', fontWeight: 400 },
     button: { textTransform: 'none', fontWeight: 700 },
+  },
+  components: {
+    MuiInputBase: {
+      styleOverrides: {
+        input: { fontFamily: '"Noto Serif Display", serif' },
+      },
+    },
   },
   shape: { borderRadius: 12 },
 });
