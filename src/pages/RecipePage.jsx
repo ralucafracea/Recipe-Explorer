@@ -1,3 +1,4 @@
+import FavouriteButton from '../components/FavouriteButton.jsx';
 import { useParams, Link as RouterLink } from 'react-router-dom';
 import { Typography, Box, Button } from '@mui/material';
 import IngredientList from '../components/IngredientList.jsx';
@@ -29,20 +30,21 @@ function RecipePage() {
     );
   }
 
-  // Textul instrucțiunilor vine cu \r\n între pași → îl împărțim în paragrafe
-      const steps = recipe.instructions
+    const steps = recipe.instructions
     .split(/\r?\n/)
-    .map((step) => step.trim())
+    .map((step) => step.trim().replace(/^\d+[.)]\s*/, ''))
     .filter((step) => step && !/^step\s*\d+$/i.test(step));
 
-  // "Seafood · Italian" (sau doar una dintre ele, dacă lipsește cealaltă)
   const subtitle = [recipe.category, recipe.area].filter(Boolean).join(' · ');
 
   return (
     <Box component="article">
-      <Typography variant="h2" component="h1">
-        {recipe.name}
-      </Typography>
+      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 2 }}>
+        <Typography variant="h2" component="h1">
+          {recipe.name}
+        </Typography>
+        <FavouriteButton recipe={recipe} />
+      </Box>
             {subtitle && (
         <Typography
           color="text.secondary"

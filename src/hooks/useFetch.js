@@ -4,7 +4,6 @@ function useFetch(url) {
   const [reloadCount, setReloadCount] = useState(0);
   const [result, setResult] = useState({ key: null, data: null, error: null });
 
-  // Fiecare cerere are o „cheie”: adresa + de câte ori s-a apăsat Retry
   const key = url ? `${url}#${reloadCount}` : null;
 
   useEffect(() => {
@@ -30,14 +29,12 @@ function useFetch(url) {
         }
       });
 
-    // Dacă adresa se schimbă înainte să vină răspunsul, anulăm cererea veche
     return () => controller.abort();
   }, [url, key]);
 
   const retry = () => setReloadCount((count) => count + 1);
 
-  // Rezultatul e valabil doar dacă aparține cererii curente
-  const isCurrent = result.key === key;
+   const isCurrent = result.key === key;
 
   return {
     data: isCurrent ? result.data : null,
