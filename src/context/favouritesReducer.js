@@ -14,6 +14,19 @@ export function favouritesReducer(state, action) {
     case 'REMOVE_FAVOURITE':
       return { ...state, favourites: state.favourites.filter((item) => item.id !== action.id) };
 
+
+    case 'SAVE_NOTE':
+      return {
+        ...state,
+        notes: { ...state.notes, [action.id]: { text: action.text, updatedAt: action.updatedAt } },
+      };
+
+    case 'DELETE_NOTE': {
+      const notes = { ...state.notes };
+      delete notes[action.id];
+      return { ...state, notes };
+    }
+
     default:
       return state;
   }

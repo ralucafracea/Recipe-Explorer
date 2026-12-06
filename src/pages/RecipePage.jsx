@@ -1,3 +1,4 @@
+import NoteForm from '../components/NoteForm.jsx';
 import FavouriteButton from '../components/FavouriteButton.jsx';
 import { useParams, Link as RouterLink } from 'react-router-dom';
 import { Typography, Box, Button } from '@mui/material';
@@ -90,8 +91,8 @@ function RecipePage() {
         <Typography variant="h4" component="h2" sx={{ mb: 2 }}>
           Instructions
         </Typography>
-                        {steps.length > 0 ? (
-                    <Box component="ol" sx={{ pl: 3, m: 0, '& li::marker': { fontWeight: 700 } }}>
+          {steps.length > 0 ? (
+          <Box component="ol" sx={{ pl: 3, m: 0, '& li::marker': { fontWeight: 700 } }}>
             {steps.map((step, index) => (
               <Typography
                 component="li"
@@ -106,6 +107,7 @@ function RecipePage() {
           <Typography color="text.secondary">No instructions available.</Typography>
         )}
       </Box>
+      <NoteForm key={recipe.id} recipeId={recipe.id} />
     </Box>
   );
 }

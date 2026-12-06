@@ -33,9 +33,12 @@ function FavouritesProvider({ children }) {
     favourites: state.favourites,
     isFavourite: (id) => state.favourites.some((item) => item.id === id),
     addFavourite: (recipe) =>
-      dispatch({ type: 'ADD_FAVOURITE', recipe: { id: recipe.id, name: recipe.name, image: recipe.image } }),
+    dispatch({ type: 'ADD_FAVOURITE', recipe: { id: recipe.id, name: recipe.name, image: recipe.image } }),
     removeFavourite: (id) => dispatch({ type: 'REMOVE_FAVOURITE', id }),
-  };
+    getNote: (id) => state.notes[id] || null,
+    saveNote: (id, text) => dispatch({ type: 'SAVE_NOTE', id, text, updatedAt: new Date().toISOString() }),
+    deleteNote: (id) => dispatch({ type: 'DELETE_NOTE', id }),
+};
 
   return <FavouritesContext.Provider value={value}>{children}</FavouritesContext.Provider>;
 }
