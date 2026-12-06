@@ -81,5 +81,28 @@ I'll test the app by hand in the browser by going through the main journey: sear
 7. README, screenshots, final check
 
 ## 11. Changes during development
+The instructions come as one big block of text, so I split them into numbered steps. Some recipes already had "STEP 1" or "1." written in them, so I removed that to not have the numbers twice. A few recipes still show as one long step because their text isn't split into lines.
+When you search something or pick a category, it stays in the link (like `/?q=pasta`). This way, when you go back from a recipe, your results are still there.
+On Browse you can pick a category or an area, but not both at once, because the API doesn't allow it.
+he two dropdowns on Browse are the same, so I made one component (`FilterSelect`) and used it twice.
+The favourites code ended up in 4 files instead of 2, because ESLint (the tool that checks the code) didn't like having everything in one file.
+I used the `useLocalStorage` hook for the recent searches.
+On a phone, the menu goes under the logo and I added a bit of space above the logo.
+If you already searched for something, it can still show up without internet, because the browser remembers it.
 
 ## 12. Completion evidence
+
+- [Home – desktop](screenshots/home-desktop.png)
+- [Home – mobile](screenshots/home-mobile.png)
+- [Browse – desktop](screenshots/browse-desktop.png)
+- [Browse – mobile](screenshots/browse-mobile.png)
+- [Recipe – desktop](screenshots/recipe-desktop.png)
+- [Recipe – mobile](screenshots/recipe-mobile.png)
+- [Favourites – desktop](screenshots/favourites-desktop.png)
+- [Favourites – mobile](screenshots/favourites-mobile.png)
+- [Not Found – desktop](screenshots/not_found-desktop.png)
+
+All the must-have features from the scope were built: searching by name, browsing by category or area, the recipe page with the picture, ingredients and instructions, favourites, notes and recent searches, all saved in localStorage.
+The app shows a spinner while loading, a message when nothing is found, an error with a Retry button when there is no internet, placeholders for missing data and a "page not found" screen.
+The optional YouTube link was not added. The things I decided to leave out (accounts, editing or adding recipes, a backend and a second API) were not added either.
+I tested the main journey and the error cases from the testing plan by hand, on desktop and on a phone-sized screen and checked accessibility with the keyboard and with Lighthouse. `npm run lint` and `npm run build` finish without errors and the project runs from a fresh clone with `npm install` and `npm run dev`.
