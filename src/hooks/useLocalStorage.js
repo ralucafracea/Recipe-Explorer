@@ -14,7 +14,7 @@ function useLocalStorage(key, initialValue) {
     try {
       localStorage.setItem(key, JSON.stringify(value));
     } catch {
-        
+        // localStorage can be full or blocked; the app keeps working without saving
     }
   }, [key, value]);
 

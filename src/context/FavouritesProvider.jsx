@@ -26,6 +26,7 @@ function FavouritesProvider({ children }) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch {
+        // localStorage can be full or blocked; the app keeps working without saving
     }
   }, [state]);
 
