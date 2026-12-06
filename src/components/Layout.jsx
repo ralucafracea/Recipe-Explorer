@@ -11,7 +11,7 @@ function Layout() {
   return (
     <>
       <AppBar position="static" color="secondary" elevation={0}>
-        <Toolbar sx={{ justifyContent: 'space-between', flexWrap: 'wrap', gap: 1 }}>
+        <Toolbar sx={{ justifyContent: 'space-between', flexWrap: 'wrap', gap: 1, py: { xs: 1, sm: 0 } }}>
           <Typography
             component={RouterLink}
             to="/"
